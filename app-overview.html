@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Overview — 12go AI Test Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <script>
+    // Apply theme immediately to prevent flash of wrong theme (FOUC)
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+  <style>
+    /* ── DARK THEME (default) ── */
+    :root {
+      --bg:         #050508;
+      --bg2:        #080b12;
+      --surface:    #0d1220;
+      --surface2:   #111827;
+      --surface3:   #1a2035;
+      --border:     rgba(99,130,200,0.18);
+      --border-hi:  rgba(99,130,200,0.4);
+
+      --indigo:     #6366f1;
+      --cyan:       #22d3ee;
+      --green:      #10b981;
+      --yellow:     #f59e0b;
+      --red:        #ef4444;
+      --purple:     #a855f7;
+      --orange:     #f97316;
+      --pink:       #ec4899;
+
+      --grad-main:  linear-gradient(135deg, var(--indigo) 0%, var(--cyan) 100%);
+      --grad-text:  linear-gradient(135deg, #818cf8 0%, #22d3ee 100%);
+
+      --text:       #e2e8f0;
+      --muted:      #64748b;
+      --muted2:     #4a5568;
+
+      --radius:     14px;
+      --radius-sm:  8px;
+
+      --font-head:  'Orbitron', monospace;
+      --font-mono:  'IBM Plex Mono', monospace;
+      --font-body:  'DM Sans', system-ui, sans-serif;
+
+      --glow-indigo: 0 0 30px rgba(99,102,241,0.35), 0 0 60px rgba(99,102,241,0.12);
+      --glow-cyan:   0 0 30px rgba(34,211,238,0.35), 0 0 60px rgba(34,211,238,0.12);
+      --glow-green:  0 0 30px rgba(16,185,129,0.4);
+      --glow-card:   0 0 0 1px rgba(99,130,200,0.3), 0 4px 40px rgba(6,10,30,0.8);
+
+      /* theme-aware tokens */
+      --nav-bg:          rgba(5,5,8,0.72);
+      --nav-border:      rgba(99,102,241,0.22);
+      --nav-shadow:      0 1px 0 rgba(34,211,238,0.06), 0 4px 24px rgba(0,0,0,0.5);
+      --hero-glow1:      rgba(99,102,241,0.15);
+      --hero-glow2:      rgba(34,211,238,0.08);
+      --stats-bg:        rgba(13,18,32,0.8);
+      --input-bg:        var(--surface2);
+      --modal-overlay:   rgba(0,0,0,0.72);
+      --toggle-icon:     '☀️';
+    }
+
+    /* ── LIGHT THEME ── */
+    html[data-theme="light"] {
+      --bg:         #f0f4fa;
+      --bg2:        #e8edf6;
+      --surface:    #ffffff;
+      --surface2:   #f1f5fb;
+      --surface3:   #e4eaf4;
+      --border:     rgba(99,130,200,0.2);
+      --border-hi:  rgba(99,130,200,0.45);
+
+      --grad-text:  linear-gradient(135deg, #4f46e5 0%, #0891b2 100%);
+
+      --text:       #1e293b;
+      --muted:      #64748b;
+      --muted2:     #94a3b8;
+
+      --glow-indigo: 0 0 20px rgba(99,102,241,0.2), 0 0 40px rgba(99,102,241,0.07);
+      --glow-cyan:   0 0 20px rgba(8,145,178,0.2),  0 0 40px rgba(8,145,178,0.07);
+      --glow-green:  0 0 16px rgba(5,150,105,0.25);
+      --glow-card:   0 0 0 1px rgba(99,130,200,0.2), 0 4px 24px rgba(30,41,59,0.08);
+
+      --nav-bg:          rgba(240,244,250,0.82);
+      --nav-border:      rgba(99,102,241,0.18);
+      --nav-shadow:      0 1px 0 rgba(99,102,241,0.08), 0 4px 24px rgba(30,41,59,0.08);
+      --hero-glow1:      rgba(99,102,241,0.08);
+      --hero-glow2:      rgba(8,145,178,0.06);
+      --stats-bg:        rgba(241,245,251,0.9);
+      --input-bg:        #f8fafc;
+      --modal-overlay:   rgba(15,23,42,0.45);
+    }
+
+    /* body-glow orbs adapt per theme */
+    html[data-theme="light"] body::before {
+      background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%);
+    }
+    html[data-theme="light"] body::after {
+      background: radial-gradient(circle, rgba(8,145,178,0.05) 0%, transparent 70%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ─── ANIMATED BG GLOWS ─── */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+    }
+    body::before {
+      width: 800px;
+      height: 800px;
+      top: -200px;
+      left: -200px;
+      background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+      animation: driftA 18s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 600px;
+      height: 600px;
+      bottom: 10%;
+      right: -100px;
+      background: radial-gradient(circle, rgba(34,211,238,0.07) 0%, transparent 70%);
+      animation: driftB 22s ease-in-out infinite alternate;
+    }
+    @keyframes driftA { from { transform: translate(0,0) scale(1); } to { transform: translate(80px,60px) scale(1.15); } }
+    @keyframes driftB { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px,-40px) scale(1.1); } }
+
+    /* ─── NAV / GLASSMORPHISM ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--nav-border);
+      box-shadow: var(--nav-shadow);
+      transition: background 0.3s, border-color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-indigo);
+      flex-shrink: 0;
+    }
+    .nav-logo-name {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-badge {
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.4);
+      color: #818cf8;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.825rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: rgba(99,102,241,0.12);
+    }
+    .nav-links a.active {
+      border: 1px solid rgba(99,102,241,0.3);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 96px 2rem 72px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, var(--hero-glow1) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 70% 40%, var(--hero-glow2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.85);} }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .h1-plain { color: var(--text); }
+    .h1-grad {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      text-shadow: none;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 2.75rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 26px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: var(--grad-main);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(99,102,241,0.4), 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-indigo), 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+    }
+    .btn-ghost:hover {
+      background: rgba(99,102,241,0.1);
+      border-color: var(--indigo);
+      color: #818cf8;
+      transform: translateY(-2px);
+      box-shadow: var(--glow-indigo);
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--stats-bg);
+      backdrop-filter: blur(8px);
+      transition: background 0.3s;
+    }
+    .stat {
+      padding: 1.75rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* ─── TABS ─── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: none;
+      color: var(--muted);
+      position: relative;
+      transition: all 0.2s;
+      margin-bottom: -1px;
+      letter-spacing: 0.02em;
+    }
+    .tab:hover { color: var(--text); background: rgba(99,102,241,0.06); }
+    .tab.active {
+      color: #818cf8;
+      background: rgba(99,102,241,0.08);
+      border-color: rgba(99,102,241,0.35) rgba(99,102,241,0.35) var(--surface) rgba(99,102,241,0.35);
+    }
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--surface);
+    }
+
+    /* ─── PANELS ─── */
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 0.925rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ─── CARDS GRID ─── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(99,102,241,0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.25), 0 8px 40px rgba(6,10,30,0.8), 0 0 30px rgba(99,102,241,0.15);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .card-icon.blue   { background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25); }
+    .card-icon.green  { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25); }
+    .card-icon.purple { background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.25); }
+    .card-icon.orange { background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.25); }
+    .card-icon.red    { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.25); }
+    .card-icon.cyan   { background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.25); }
+
+    .card h3 {
+      font-family: var(--font-body);
+      font-size: 0.975rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── CHIPS / BADGES ─── */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.1rem; position: relative; z-index: 1; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+      letter-spacing: 0.04em;
+    }
+    .chip.blue   { color: #818cf8; border-color: rgba(99,102,241,0.4);  background: rgba(99,102,241,0.1); }
+    .chip.green  { color: #34d399; border-color: rgba(16,185,129,0.4);  background: rgba(16,185,129,0.1); }
+    .chip.purple { color: #c084fc; border-color: rgba(168,85,247,0.4);  background: rgba(168,85,247,0.1); }
+    .chip.orange { color: #fb923c; border-color: rgba(249,115,22,0.4);  background: rgba(249,115,22,0.1); }
+    .chip.cyan   { color: #22d3ee; border-color: rgba(34,211,238,0.4);  background: rgba(34,211,238,0.1); }
+    .chip.yellow { color: #fbbf24; border-color: rgba(245,158,11,0.4);  background: rgba(245,158,11,0.1); }
+    .chip.red    { color: #f87171; border-color: rgba(239,68,68,0.4);   background: rgba(239,68,68,0.1); }
+    .chip.pink   { color: #f472b6; border-color: rgba(236,72,153,0.4);  background: rgba(236,72,153,0.1); }
+
+    /* ─── ARCH DIAGRAM ─── */
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .arch-diagram-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .arch-layers { display: flex; flex-direction: column; gap: 0.75rem; }
+    .arch-layer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .arch-layer:hover { border-color: var(--border-hi); }
+    .arch-layer-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .arch-layer.client   { background: rgba(99,102,241,0.04); }
+    .arch-layer.api      { background: rgba(16,185,129,0.04); }
+    .arch-layer.services { background: rgba(168,85,247,0.04); }
+    .arch-layer.data     { background: rgba(249,115,22,0.04); }
+    .arch-layer.client   .arch-layer-label { color: #818cf8; }
+    .arch-layer.api      .arch-layer-label { color: #34d399; }
+    .arch-layer.services .arch-layer-label { color: #c084fc; }
+    .arch-layer.data     .arch-layer-label { color: #fb923c; }
+    .arch-nodes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .arch-node {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .arch-node:hover {
+      border-color: var(--border-hi);
+      background: var(--surface3);
+    }
+    .arch-arrow {
+      text-align: center;
+      color: var(--muted2);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      margin: -2px 0;
+      padding: 2px 0;
+    }
+
+    /* ─── STACK TABLE ─── */
+    .stack-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .stack-table th {
+      background: rgba(17,24,39,0.9);
+      text-align: left;
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .stack-table td {
+      padding: 12px 18px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(99,130,200,0.08);
+      vertical-align: middle;
+    }
+    .stack-table tr:last-child td { border-bottom: none; }
+    .stack-table tr:hover td {
+      background: rgba(99,102,241,0.05);
+    }
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+    }
+
+    /* ─── TEST CARDS ─── */
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .test-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      transition: all 0.25s;
+    }
+    .test-card:hover {
+      border-color: rgba(99,102,241,0.35);
+      box-shadow: 0 4px 30px rgba(6,10,30,0.7), 0 0 20px rgba(99,102,241,0.1);
+      transform: translateY(-2px);
+    }
+    .test-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+    .test-badge {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid;
+    }
+    .test-badge.pass {
+      background: rgba(16,185,129,0.12);
+      color: #34d399;
+      border-color: rgba(16,185,129,0.35);
+      box-shadow: 0 0 10px rgba(16,185,129,0.15);
+    }
+    .test-badge.warn {
+      background: rgba(245,158,11,0.12);
+      color: #fbbf24;
+      border-color: rgba(245,158,11,0.35);
+      box-shadow: 0 0 10px rgba(245,158,11,0.15);
+    }
+    .test-badge.info {
+      background: rgba(34,211,238,0.12);
+      color: #22d3ee;
+      border-color: rgba(34,211,238,0.35);
+      box-shadow: 0 0 10px rgba(34,211,238,0.15);
+    }
+    .test-card h4 { font-size: 0.9rem; font-weight: 700; }
+    .test-card p { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.6; }
+    .test-count {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .test-count span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── COVERAGE BARS ─── */
+    .coverage-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .coverage-panel h4 {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .bar-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: 100px;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: inherit;
+      box-shadow: 0 0 6px currentColor;
+    }
+    .bar-pct {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 38px;
+      text-align: right;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    footer strong { color: var(--muted); font-weight: 600; }
+    footer .footer-accent {
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ─── INPUTS (demo in arch panel) ─── */
+    .search-demo {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .input-dark {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .input-dark::placeholder { color: var(--muted2); }
+    .input-dark:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2), var(--glow-indigo);
+      background: rgba(99,102,241,0.05);
+    }
+
+    /* ─── CARD COMMENT HINT ─── */
+    .card-comment-hint {
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted2);
+      position: relative;
+      z-index: 1;
+      transition: color 0.2s;
+    }
+    .card:hover .card-comment-hint { color: var(--muted); }
+    .card-comment-count { font-weight: 600; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.15), 0 24px 80px rgba(0,0,0,0.8), 0 0 60px rgba(99,102,241,0.1);
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-title {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .modal-close:hover {
+      color: var(--text);
+      background: rgba(99,102,241,0.12);
+    }
+    .modal-comments {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface3) transparent;
+    }
+    .modal-comments::-webkit-scrollbar { width: 4px; }
+    .modal-comments::-webkit-scrollbar-track { background: transparent; }
+    .modal-comments::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
+
+    .comment-empty {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .comment-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: fadeIn 0.2s ease;
+    }
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .comment-body { flex: 1; min-width: 0; }
+    .comment-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .comment-author {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .comment-time {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted2);
+    }
+    .comment-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.1rem 1.5rem;
+      flex-shrink: 0;
+    }
+    .modal-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .comment-textarea {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+      resize: none;
+      min-height: 40px;
+      max-height: 120px;
+      line-height: 1.5;
+      transition: all 0.2s;
+    }
+    .comment-textarea::placeholder { color: var(--muted2); }
+    .comment-textarea:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+      background: rgba(99,102,241,0.04);
+    }
+    .btn-post {
+      background: var(--grad-main);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      font-family: var(--font-body);
+      font-size: 0.825rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(99,102,241,0.3);
+      flex-shrink: 0;
+    }
+    .btn-post:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--glow-indigo);
+    }
+    .btn-post:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ─── THEME TOGGLE ─── */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border-hi);
+      border-radius: 999px;
+      padding: 5px 14px 5px 8px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      transition: all 0.2s;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .theme-toggle:hover {
+      border-color: var(--indigo);
+      color: var(--text);
+      box-shadow: var(--glow-indigo);
+    }
+    .toggle-track {
+      width: 32px;
+      height: 18px;
+      background: var(--surface3);
+      border: 1px solid var(--border-hi);
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), background 0.25s;
+    }
+    html[data-theme="light"] .toggle-track {
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      border-color: transparent;
+    }
+    html[data-theme="light"] .toggle-thumb {
+      background: #fff;
+      transform: translateX(14px);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .tabs { overflow-x: auto; }
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity="0.9"/>
+        <path d="M2 17l10 5 10-5" stroke="white" stroke-width="1.5" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M2 12l10 5 10-5" stroke="white" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">12go AI Platform</span>
+    <span class="nav-badge">v1.0</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <ul class="nav-links">
+      <li><a href="#" class="active">Overview</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">API</a></li>
+      <li><a href="#">GitHub</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      <span id="theme-label">Light</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">
+    <span class="pulse-dot"></span>
+    Live &nbsp;·&nbsp; v1.0.0 &nbsp;·&nbsp; All Systems Nominal
+  </div>
+  <h1>
+    <span class="h1-plain">The AI-Powered</span><br/>
+    <span class="h1-grad">Testing Platform</span>
+  </h1>
+  <p class="hero-sub">Automate, monitor, and evaluate your QA workflows with Claude AI at the core. Built for modern engineering teams who demand precision.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn btn-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
+      Get Started
+    </a>
+    <a href="#" class="btn btn-ghost">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      View Source
+    </a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">99.9%</span>
+    <div class="stat-label">Uptime SLA</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">42ms</span>
+    <div class="stat-label">Avg Response</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">87%</span>
+    <div class="stat-label">Test Coverage</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">12k+</span>
+    <div class="stat-label">Tests / Day</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('product', this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Product
+    </button>
+    <button class="tab" onclick="switchTab('architecture', this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Architecture &amp; Tech
+    </button>
+    <button class="tab" onclick="switchTab('tests', this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2h-4m-6 0h6"/></svg>
+      Tests
+    </button>
+  </div>
+
+  <!-- ═════════════════ PRODUCT ═════════════════ -->
+  <div id="panel-product" class="panel active">
+    <h2 class="section-title">Product Features</h2>
+    <p class="section-desc">Everything you need to ship quality software, faster. Powered by Claude AI.</p>
+
+    <div class="cards">
+      <div class="card" data-card-id="ai-test-gen" onclick="openModal('ai-test-gen', 'AI Test Generation')">
+        <div class="card-icon blue">🤖</div>
+        <h3>AI Test Generation</h3>
+        <p>Automatically generate test cases from your code, API specs, or natural language requirements using Claude AI.</p>
+        <div class="chips">
+          <span class="chip blue">Claude API</span>
+          <span class="chip green">Auto-detect</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-ai-test-gen">0</span> comments</div>
+      </div>
+      <div class="card" data-card-id="cicd-integration" onclick="openModal('cicd-integration', 'CI/CD Integration')">
+        <div class="card-icon green">🔄</div>
+        <h3>CI/CD Integration</h3>
+        <p>Seamless integration with GitHub Actions, GitLab CI, and Jenkins. Fail fast, fix faster — right in your pipeline.</p>
+        <div class="chips">
+          <span class="chip green">GitHub Actions</span>
+          <span class="chip purple">GitLab CI</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-cicd-integration">0</span> comments</div>
+      </div>
+      <div class="card" data-card-id="live-dashboards" onclick="openModal('live-dashboards', 'Live Dashboards')">
+        <div class="card-icon purple">📊</div>
+        <h3>Live Dashboards</h3>
+        <p>Real-time test reports, flaky test detection, and trend analysis. Understand your quality at a glance.</p>
+        <div class="chips">
+          <span class="chip purple">Metrics</span>
+          <span class="chip orange">Alerts</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-live-dashboards">0</span> comments</div>
+      </div>
+      <div class="card" data-card-id="smart-regression" onclick="openModal('smart-regression', 'Smart Regression Detection')">
+        <div class="card-icon orange">🔍</div>
+        <h3>Smart Regression Detection</h3>
+        <p>AI-powered analysis surfaces which tests to run for a given changeset — dramatically reducing feedback time.</p>
+        <div class="chips">
+          <span class="chip orange">Selective Run</span>
+          <span class="chip cyan">Impact Analysis</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-smart-regression">0</span> comments</div>
+      </div>
+      <div class="card" data-card-id="access-control" onclick="openModal('access-control', 'Access Control')">
+        <div class="card-icon cyan">🔐</div>
+        <h3>Access Control</h3>
+        <p>Role-based access, SSO support, and team-level permissions. Enterprise-ready security out of the box.</p>
+        <div class="chips">
+          <span class="chip cyan">RBAC</span>
+          <span class="chip green">SSO / OAuth2</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-access-control">0</span> comments</div>
+      </div>
+      <div class="card" data-card-id="notification-center" onclick="openModal('notification-center', 'Notification Center')">
+        <div class="card-icon green">📬</div>
+        <h3>Notification Center</h3>
+        <p>Slack, email, and webhook integrations keep your team informed on failures, milestones, and anomalies.</p>
+        <div class="chips">
+          <span class="chip green">Slack</span>
+          <span class="chip purple">Webhooks</span>
+          <span class="chip yellow">Email</span>
+        </div>
+        <div class="card-comment-hint">💬 <span class="card-comment-count" id="count-notification-center">0</span> comments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════ ARCHITECTURE ═════════════════ -->
+  <div id="panel-architecture" class="panel">
+    <h2 class="section-title">Architecture &amp; Tech Stack</h2>
+    <p class="section-desc">A modern, cloud-native architecture designed for scale, observability, and developer experience.</p>
+
+    <div class="search-demo">
+      <input class="input-dark" type="text" placeholder="Search services, components, technologies…" />
+      <button class="btn btn-primary" style="flex-shrink:0">Filter</button>
+    </div>
+
+    <div class="arch-diagram">
+      <div class="arch-diagram-title">// System Layers</div>
+      <div class="arch-layers">
+        <div class="arch-layer client">
+          <div class="arch-layer-label">Client Layer</div>
+          <div class="arch-nodes">
+            <div class="arch-node">🖥️ Web App (React)</div>
+            <div class="arch-node">📱 Mobile (React Native)</div>
+            <div class="arch-node">💻 CLI Tool</div>
+          </div>
+        </div>
+        <div class="arch-arrow">↕ &nbsp; HTTPS / WebSocket</div>
+        <div class="arch-layer api">
+          <div class="arch-layer-label">API Gateway</div>
+          <div class="arch-nodes">
+            <div class="arch-node">⚡ REST API (Node.js)</div>
+            <div class="arch-node">📡 GraphQL</div>
+            <div class="arch-node">🔐 Auth Service (JWT)</div>
+          </div>
+        </div>
+        <div class="arch-arrow">↕ &nbsp; Internal gRPC / Message Queue</div>
+        <div class="arch-layer services">
+          <div class="arch-layer-label">Microservices</div>
+          <div class="arch-nodes">
+            <div class="arch-node">🤖 AI Engine (Claude)</div>
+            <div class="arch-node">🧪 Test Runner</div>
+            <div class="arch-node">📊 Analytics Service</div>
+            <div class="arch-node">📬 Notification Service</div>
+          </div>
+        </div>
+        <div class="arch-arrow">↕ &nbsp; Drivers / ORMs</div>
+        <div class="arch-layer data">
+          <div class="arch-layer-label">Data Layer</div>
+          <div class="arch-nodes">
+            <div class="arch-node">🐘 PostgreSQL (Primary DB)</div>
+            <div class="arch-node">⚡ Redis (Cache)</div>
+            <div class="arch-node">📦 S3 (Artifacts)</div>
+            <div class="arch-node">📈 ClickHouse (Analytics)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="stack-table">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Purpose</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="color:#818cf8">Frontend</span></td>
+          <td><span class="tech-pill">⚛️ React 18</span></td>
+          <td>SPA with server-side rendering</td>
+          <td><span class="chip blue">TypeScript</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#34d399">API</span></td>
+          <td><span class="tech-pill">🟢 Node.js + Express</span></td>
+          <td>REST / GraphQL API gateway</td>
+          <td><span class="chip green">v20 LTS</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#c084fc">AI</span></td>
+          <td><span class="tech-pill">🤖 Claude API</span></td>
+          <td>Test generation &amp; analysis</td>
+          <td><span class="chip purple">claude-sonnet-4-6</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#fb923c">Primary DB</span></td>
+          <td><span class="tech-pill">🐘 PostgreSQL 16</span></td>
+          <td>Users, tests, results</td>
+          <td><span class="chip orange">Prisma ORM</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#22d3ee">Cache</span></td>
+          <td><span class="tech-pill">⚡ Redis</span></td>
+          <td>Sessions, rate-limiting, queues</td>
+          <td><span class="chip cyan">BullMQ</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#34d399">Analytics DB</span></td>
+          <td><span class="tech-pill">📈 ClickHouse</span></td>
+          <td>Time-series metrics &amp; reports</td>
+          <td><span class="chip green">columnar</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#c084fc">Messaging</span></td>
+          <td><span class="tech-pill">📨 RabbitMQ</span></td>
+          <td>Async service communication</td>
+          <td><span class="chip purple">AMQP</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#fb923c">Infra</span></td>
+          <td><span class="tech-pill">☸️ Kubernetes</span></td>
+          <td>Container orchestration</td>
+          <td><span class="chip orange">Helm charts</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#818cf8">CI/CD</span></td>
+          <td><span class="tech-pill">⚙️ GitHub Actions</span></td>
+          <td>Build, test, deploy pipelines</td>
+          <td><span class="chip blue">ArgoCD</span></td>
+        </tr>
+        <tr>
+          <td><span style="color:#34d399">Observability</span></td>
+          <td><span class="tech-pill">📡 Prometheus + Grafana</span></td>
+          <td>Metrics, tracing, alerting</td>
+          <td><span class="chip green">OpenTelemetry</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═════════════════ TESTS ═════════════════ -->
+  <div id="panel-tests" class="panel">
+    <h2 class="section-title">Test Suite</h2>
+    <p class="section-desc">A multi-layered testing strategy ensuring correctness, reliability, and performance at every level.</p>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>Unit Tests</h4>
+          <span class="test-badge pass">Passing</span>
+        </div>
+        <p>Business logic, utility functions, and service methods tested in isolation with mocked dependencies.</p>
+        <div class="test-count" style="color:#34d399">348 <span>tests · Vitest</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>Integration Tests</h4>
+          <span class="test-badge pass">Passing</span>
+        </div>
+        <p>API endpoints tested against a real PostgreSQL + Redis test database spun up via Docker Compose.</p>
+        <div class="test-count" style="color:#818cf8">124 <span>tests · Supertest</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>E2E Tests</h4>
+          <span class="test-badge warn">In Progress</span>
+        </div>
+        <p>Critical user journeys automated through a real browser: login, test run creation, report viewing.</p>
+        <div class="test-count" style="color:#fbbf24">37 <span>tests · Playwright</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>Performance Tests</h4>
+          <span class="test-badge info">Scheduled</span>
+        </div>
+        <p>Load and stress tests validating API performance under peak concurrent traffic on staging.</p>
+        <div class="test-count" style="color:#22d3ee">12 <span>scenarios · k6</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>AI Evaluation</h4>
+          <span class="test-badge pass">Passing</span>
+        </div>
+        <p>Automated evals measuring Claude response quality for test generation using golden datasets.</p>
+        <div class="test-count" style="color:#34d399">56 <span>evals · Custom</span></div>
+      </div>
+      <div class="test-card">
+        <div class="test-card-header">
+          <h4>Contract Tests</h4>
+          <span class="test-badge pass">Passing</span>
+        </div>
+        <p>Consumer-driven contract tests between frontend and API to catch breaking changes early.</p>
+        <div class="test-count" style="color:#818cf8">29 <span>contracts · Pact</span></div>
+      </div>
+    </div>
+
+    <div class="coverage-panel">
+      <h4>// Code Coverage by Module</h4>
+      <div class="bar-row">
+        <span class="bar-label">Auth Service</span>
+        <div class="bar-track"><div class="bar-fill" id="bar1" style="width:0%; background: linear-gradient(90deg, #10b981, #22d3ee)"></div></div>
+        <span class="bar-pct" style="color:#34d399">94%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Test Runner</span>
+        <div class="bar-track"><div class="bar-fill" id="bar2" style="width:0%; background: linear-gradient(90deg, #6366f1, #818cf8)"></div></div>
+        <span class="bar-pct" style="color:#818cf8">89%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">AI Engine</span>
+        <div class="bar-track"><div class="bar-fill" id="bar3" style="width:0%; background: linear-gradient(90deg, #a855f7, #c084fc)"></div></div>
+        <span class="bar-pct" style="color:#c084fc">82%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Analytics</span>
+        <div class="bar-track"><div class="bar-fill" id="bar4" style="width:0%; background: linear-gradient(90deg, #f97316, #fbbf24)"></div></div>
+        <span class="bar-pct" style="color:#fb923c">78%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Notifications</span>
+        <div class="bar-track"><div class="bar-fill" id="bar5" style="width:0%; background: linear-gradient(90deg, #10b981, #34d399)"></div></div>
+        <span class="bar-pct" style="color:#34d399">91%</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  Built by <strong>luch-qa</strong> &nbsp;·&nbsp; Branch <strong>exercise-luch-qa1-gmail</strong> &nbsp;·&nbsp;
+  <span class="footer-accent">12go AI Test Platform</span> &copy; 2026
+</footer>
+
+<!-- COMMENT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Card</span>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-comments" id="modal-comments"></div>
+    <div class="modal-footer">
+      <div class="modal-input-row">
+        <textarea
+          class="comment-textarea"
+          id="comment-input"
+          placeholder="Add a comment…"
+          rows="1"
+          oninput="autoResize(this)"
+          onkeydown="handleCommentKey(event)"
+        ></textarea>
+        <button class="btn-post" id="post-btn" onclick="postComment()">Post</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Tab switching ── */
+  function switchTab(panelId, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + panelId).classList.add('active');
+    btn.classList.add('active');
+    if (panelId === 'tests') animateBars();
+  }
+
+  function animateBars() {
+    const vals = [94, 89, 82, 78, 91];
+    vals.forEach((v, i) => {
+      setTimeout(() => {
+        const bar = document.getElementById('bar' + (i+1));
+        if (bar) bar.style.width = v + '%';
+      }, i * 120);
+    });
+  }
+  if (document.getElementById('panel-tests').classList.contains('active')) animateBars();
+
+  /* ── Comments ── */
+  const CURRENT_USER = { id: 'user-1', name: 'luch-qa' };
+  let activeCardId = null;
+
+  function storageKey(cardId) { return 'comments_' + cardId; }
+
+  function getComments(cardId) {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey(cardId)) || '[]');
+    } catch { return []; }
+  }
+
+  function saveComments(cardId, comments) {
+    localStorage.setItem(storageKey(cardId), JSON.stringify(comments));
+  }
+
+  function timeAgo(iso) {
+    const diff = Math.floor((Date.now() - new Date(iso)) / 1000);
+    if (diff < 10)  return 'just now';
+    if (diff < 60)  return diff + 's ago';
+    if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+    return Math.floor(diff/86400) + 'd ago';
+  }
+
+  function avatarInitial(name) {
+    return (name || '?')[0].toUpperCase();
+  }
+
+  function renderComments(cardId) {
+    const container = document.getElementById('modal-comments');
+    const comments = getComments(cardId); // already newest-first by insertion
+    if (comments.length === 0) {
+      container.innerHTML = '<div class="comment-empty">No comments yet.<br/>Be the first to share your thoughts.</div>';
+      return;
+    }
+    container.innerHTML = comments.map(c => `
+      <div class="comment-item">
+        <div class="comment-avatar">${avatarInitial(c.user.name)}</div>
+        <div class="comment-body">
+          <div class="comment-meta">
+            <span class="comment-author">${escHtml(c.user.name)}</span>
+            <span class="comment-time">${timeAgo(c.createdAt)}</span>
+          </div>
+          <div class="comment-text">${escHtml(c.text)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updateCardCount(cardId) {
+    const el = document.getElementById('count-' + cardId);
+    if (el) el.textContent = getComments(cardId).length;
+  }
+
+  function openModal(cardId, title) {
+    activeCardId = cardId;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('comment-input').value = '';
+    renderComments(cardId);
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('comment-input').focus(), 220);
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    activeCardId = null;
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  function postComment() {
+    const input = document.getElementById('comment-input');
+    const text = input.value.trim();
+    if (!text || !activeCardId) return;
+
+    const comment = {
+      id: 'cmt-' + Date.now(),
+      text,
+      createdAt: new Date().toISOString(),
+      cardId: activeCardId,
+      userId: CURRENT_USER.id,
+      user: { id: CURRENT_USER.id, name: CURRENT_USER.name },
+    };
+
+    // Prepend so newest is first
+    const existing = getComments(activeCardId);
+    saveComments(activeCardId, [comment, ...existing]);
+
+    input.value = '';
+    input.style.height = 'auto';
+    renderComments(activeCardId);
+    updateCardCount(activeCardId);
+
+    // Scroll comments to top (newest)
+    document.getElementById('modal-comments').scrollTop = 0;
+  }
+
+  function handleCommentKey(e) {
+    // Ctrl+Enter or Cmd+Enter to post
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      postComment();
+    }
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Close modal on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Initialize comment counts on load
+  ['ai-test-gen','cicd-integration','live-dashboards','smart-regression','access-control','notification-center']
+    .forEach(updateCardCount);
+
+  /* ── THEME TOGGLE ── */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    const label = document.getElementById('theme-label');
+    if (label) label.textContent = theme === 'light' ? 'Dark' : 'Light';
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  // Restore saved preference on load (or use system preference as fallback)
+  (function initTheme() {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    applyTheme(theme);
+  })();
+</script>
+</body>
+</html>
